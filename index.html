@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T-Bar Lift TCS-2 For Sale | Schlepplift | Бугельный подъёмник | Lyžařský vlek</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #222;
+            background: #e8e8e8;
+            line-height: 1.6;
+        }
+
+        .ad {
+            max-width: 960px;
+            margin: 1.5rem auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 24px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* Language bar */
+        .lang-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0;
+            padding: 0.6rem 1.5rem;
+            background: #1a2332;
+        }
+
+        .lang-btn {
+            padding: 0.25rem 0.8rem;
+            border: none;
+            background: transparent;
+            color: rgba(255,255,255,0.45);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .lang-btn.active { background: rgba(255,255,255,0.15); color: white; }
+        .lang-btn:hover:not(.active) { color: rgba(255,255,255,0.8); }
+
+        /* Language visibility */
+        [data-lang] { display: none; }
+        [data-lang="en"] { display: initial; }
+        span[data-lang] { display: none; }
+        span[data-lang="en"] { display: inline; }
+        div[data-lang], p[data-lang], h2[data-lang], ul[data-lang], li[data-lang] { display: none; }
+        div[data-lang="en"], p[data-lang="en"], h2[data-lang="en"], ul[data-lang="en"], li[data-lang="en"] { display: block; }
+        li[data-lang="en"] { display: list-item; }
+        td[data-lang] { display: none; }
+        td[data-lang="en"] { display: table-cell; }
+
+        /* Hero */
+        .hero-img {
+            width: 100%;
+            max-height: 340px;
+            object-fit: cover;
+            display: block;
+            cursor: pointer;
+            background: #1a2332;
+        }
+
+        /* Header */
+        .ad-header {
+            padding: 1.5rem 2rem 1.2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .ad-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a2332;
+            margin-bottom: 0.15rem;
+        }
+
+        .subtitle { color: #888; font-size: 0.85rem; }
+
+        .price-tag {
+            float: right;
+            background: #1a2332;
+            color: #4ecdc4;
+            font-size: 1.35rem;
+            font-weight: 800;
+            padding: 0.45rem 1.1rem;
+            border-radius: 8px;
+        }
+
+        .price-tag small {
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.45);
+            font-weight: 400;
+            display: block;
+            text-align: right;
+        }
+
+        /* Body */
+        .ad-body { padding: 1.2rem 2rem 1.5rem; }
+
+        .ad-body h2 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1a2332;
+            margin: 1.6rem 0 0.5rem;
+            padding-bottom: 0.25rem;
+            border-bottom: 2px solid #4ecdc4;
+            display: inline-block;
+        }
+
+        .ad-body h2:first-child { margin-top: 0; }
+
+        .description p {
+            color: #444;
+            font-size: 0.92rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .note {
+            background: #f0faf7;
+            border-left: 3px solid #4ecdc4;
+            padding: 0.7rem 1rem;
+            margin-top: 0.8rem;
+            font-size: 0.88rem;
+            color: #2a6e5e;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .doc-btn {
+            display: inline-block;
+            margin-top: 0.6rem;
+            padding: 0.55rem 1.3rem;
+            background: #1a2332;
+            color: #4ecdc4;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .doc-btn:hover {
+            background: #243447;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        /* Specs table */
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            margin-top: 0.3rem;
+        }
+
+        .specs-table td {
+            padding: 0.35rem 0.7rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .specs-table td:first-child {
+            color: #888;
+            width: 44%;
+            font-weight: 500;
+        }
+
+        .specs-table td:last-child {
+            font-weight: 600;
+            color: #1a2332;
+        }
+
+        .specs-table tr:last-child td { border-bottom: none; }
+
+        /* Two-column specs */
+        .specs-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 0.3rem;
+        }
+
+        .specs-col h3 {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #999;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+
+        /* Included list */
+        .included-list {
+            list-style: none;
+            columns: 2;
+            column-gap: 1.5rem;
+            margin-top: 0.3rem;
+        }
+
+        .included-list li {
+            padding: 0.3rem 0;
+            font-size: 0.9rem;
+            color: #444;
+            break-inside: avoid;
+        }
+
+        .included-list li::before {
+            content: '✓ ';
+            color: #27ae60;
+            font-weight: 700;
+        }
+
+        /* Gallery */
+        .gallery-section { margin-top: 0.3rem; }
+
+        .gallery-label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #999;
+            font-weight: 600;
+            margin: 0.8rem 0 0.4rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .gallery-grid img:hover { opacity: 0.85; }
+
+        .gallery-grid.operation-grid {
+            grid-template-columns: repeat(5, 1fr);
+        }
+
+        .gallery-grid.components-grid {
+            grid-template-columns: repeat(7, 1fr);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.93);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.active { display: flex; }
+
+        .lightbox img {
+            max-width: 92%;
+            max-height: 92vh;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 1rem; right: 1.5rem;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            opacity: 0.6;
+        }
+
+        .lightbox-close:hover { opacity: 1; }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 2.5rem;
+            cursor: pointer;
+            background: rgba(255,255,255,0.07);
+            border: none;
+            padding: 0.7rem;
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+        .lightbox-nav:hover { opacity: 1; }
+        .lightbox-prev { left: 1rem; }
+        .lightbox-next { right: 1rem; }
+
+        .lightbox-counter {
+            position: absolute;
+            bottom: 1.2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.4);
+            font-size: 0.8rem;
+        }
+
+        /* Contact */
+        .contact-bar {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: #1a2332;
+            color: white;
+        }
+
+        .contact-bar a {
+            color: #4ecdc4;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .contact-bar a:hover { text-decoration: underline; }
+
+        .contact-bar .label {
+            color: rgba(255,255,255,0.35);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-item { display: flex; flex-direction: column; }
+        .sep { color: rgba(255,255,255,0.12); }
+        .ref { margin-left: auto; color: rgba(255,255,255,0.2); font-size: 0.7rem; }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .ad { margin: 0; border-radius: 0; }
+            .ad-header, .ad-body { padding: 1rem 1.2rem; }
+            .price-tag { float: none; display: inline-block; margin-bottom: 0.6rem; }
+            .specs-columns { grid-template-columns: 1fr; gap: 1rem; }
+            .included-list { columns: 1; }
+            .gallery-grid.operation-grid { grid-template-columns: repeat(3, 1fr); }
+            .gallery-grid.components-grid { grid-template-columns: repeat(4, 1fr); }
+            .contact-bar { flex-direction: column; align-items: flex-start; gap: 0.6rem; padding: 0.8rem 1.2rem; }
+            .ref { margin-left: 0; }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid.components-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="ad">
+    <div class="lang-bar">
+        <button class="lang-btn active" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('de')">DE</button>
+        <button class="lang-btn" onclick="setLang('ru')">RU</button>
+        <button class="lang-btn" onclick="setLang('cs')">CZ</button>
+    </div>
+
+    <!-- Header -->
+    <div class="ad-header">
+        <div class="price-tag">
+            110 000 EUR
+            <small>
+                <span data-lang="en">negotiable</span>
+                <span data-lang="de">VB</span>
+                <span data-lang="ru">торг</span>
+                <span data-lang="cs">dohodou</span>
+            </small>
+        </div>
+        <h1>
+            <span data-lang="en">T-Bar Surface Lift TCS-2</span>
+            <span data-lang="de">Schlepplift TCS-2</span>
+            <span data-lang="ru">Бугельный подъёмник TCS-2</span>
+            <span data-lang="cs">Lyžařský vlek TCS-2</span>
+        </h1>
+        <div class="subtitle">Markid Trutnov (CZ) / Doppelmayr / SEW-Eurodrive / Siemens</div>
+    </div>
+
+    <!-- Hero: lift in operation -->
+    <img class="hero-img" src="photos/op1.jpg" alt="T-bar lift TCS-2 in operation" onclick="openLightbox(0)">
+
+    <!-- Body -->
+    <div class="ad-body">
+
+        <!-- Description -->
+        <div class="description">
+            <p data-lang="en">Complete self-service two-seat T-bar surface lift, type TCS 2, manufactured by Markid Trutnov (Czech Republic) in 2005. Equipped with Doppelmayr drum-type T-bar hangers, SEW-Eurodrive gearbox (Bruchsal, Germany) and Siemens asynchronous motor with frequency converter for smooth start-up. Operated from 2007 to 2018 at Karlov ski resort. Currently disassembled and stored, ready for relocation.</p>
+            <p data-lang="de">Kompletter selbstbedienungsfähiger Doppel-Schlepplift, Typ TCS 2, hergestellt von Markid Trutnov (Tschechien) im Jahr 2005. Ausgestattet mit Doppelmayr-Trommelbügeln, SEW-Eurodrive-Getriebe (Bruchsal, Deutschland) und Siemens-Asynchronmotor mit Frequenzumrichter für sanften Anlauf. In Betrieb von 2007 bis 2018 im Skigebiet Karlov. Derzeit demontiert und eingelagert, bereit zur Umsetzung.</p>
+            <p data-lang="ru">Полный самообслуживаемый двухместный бугельный подъёмник, тип TCS 2, производства Markid Trutnov (Чехия), 2005 г. Оснащён барабанными бугелями Doppelmayr, редуктором SEW-Eurodrive (Брухзаль, Германия) и асинхронным двигателем Siemens с частотным преобразователем для плавного пуска. Эксплуатировался с 2007 по 2018 г. на курорте Карлов. Демонтирован и хранится, готов к перемещению.</p>
+            <p data-lang="cs">Kompletní samoobslužný dvoumístný lyžařský vlek s bubínkovými unášeči, typ TCS 2, výrobce Markid Trutnov, rok výroby 2005. Osazen unášeči Doppelmayr, převodovkou SEW-Eurodrive (Bruchsal, Německo) a asynchronním motorem Siemens s frekvenčním měničem pro plynulý rozjezd. V provozu od roku 2007 do roku 2018 v lyžařském areálu Karlov. V současnosti demontován a uskladněn, připraven k přenesení.</p>
+
+            <div class="note">
+                <span data-lang="en">A complete installation project (building permit documentation DUR+DSP) was prepared in 2021 by certified engineering firm JOSTA s.r.o. The installation was not ultimately realized. Full project documentation is included in the sale.</span>
+                <span data-lang="de">Ein vollständiges Installationsprojekt (Baugenehmigungsdokumentation DUR+DSP) wurde 2021 von der zertifizierten Ingenieurfirma JOSTA s.r.o. erstellt. Die Installation wurde letztlich nicht realisiert. Die vollständige Projektdokumentation ist im Verkauf enthalten.</span>
+                <span data-lang="ru">Полный проект установки (документация для разрешения на строительство DUR+DSP) был подготовлен в 2021 г. сертифицированной инженерной фирмой JOSTA s.r.o. Установка в итоге не была реализована. Полная проектная документация включена в продажу.</span>
+                <span data-lang="cs">Kompletní projekt instalace (dokumentace pro společné povolení stavby DUR+DSP) byl zpracován v roce 2021 autorizovanou projekční firmou JOSTA s.r.o. K realizaci instalace nakonec nedošlo. Kompletní projektová dokumentace je součástí prodeje.</span>
+            </div>
+            <div style="text-align:center;margin-top:1rem;">
+                <a href="#" onclick="goToDocs();return false;" class="doc-btn">
+                    <span data-lang="en">View Project Documentation (10 drawings, 27 docs) &rarr;</span>
+                    <span data-lang="de">Projektdokumentation ansehen (10 Zeichnungen, 27 Dok.) &rarr;</span>
+                    <span data-lang="ru">Проектная документация (10 чертежей, 27 док.) &rarr;</span>
+                    <span data-lang="cs">Zobrazit projektovou dokumentaci (10 výkresů, 27 dok.) &rarr;</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Equipment specs -->
+        <h2>
+            <span data-lang="en">Equipment Specifications</span>
+            <span data-lang="de">Technische Daten</span>
+            <span data-lang="ru">Технические характеристики</span>
+            <span data-lang="cs">Technické parametry</span>
+        </h2>
+
+        <div class="specs-columns">
+            <div class="specs-col">
+                <h3>
+                    <span data-lang="en">Lift System</span>
+                    <span data-lang="de">Liftsystem</span>
+                    <span data-lang="ru">Система подъёмника</span>
+                    <span data-lang="cs">Systém vleku</span>
+                </h3>
+                <table class="specs-table">
+                    <tr>
+                        <td>
+                            <span data-lang="en">Type</span>
+                            <span data-lang="de">Typ</span>
+                            <span data-lang="ru">Тип</span>
+                            <span data-lang="cs">Typ</span>
+                        </td>
+                        <td>TCS 2, Markid Trutnov</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span data-lang="en">Year</span>
+                            <span data-lang="de">Baujahr</span>
+                            <span data-lang="ru">Год выпуска</span>
+                            <span data-lang="cs">Rok výroby</span>
+                        </td>
+                        <td>2005</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span data-lang="en">T-bar hangers</span>
+                            <span data-lang="de">Bügel</span>
+                            <span data-lang="ru">Бугели</span>
+                            <span data-lang="cs">Unášeče</span>
+                        </td>
+                        <td>
+                            <span data-lang="en">62 pcs, Doppelmayr, two-seat drum-type</span>
+                            <span data-lang="de">62 Stk., Doppelmayr, Doppel-Trommelbügel</span>
+                            <span data-lang="ru">62 шт., Doppelmayr, двухместные барабанные</span>
+                            <span data-lang="cs">62 ks, Doppelmayr, dvoumístné bubínkové</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span data-lang="en">Pillars</span>
+                            <span data-lang="de">Stützen</span>
+                            <span data-lang="ru">Опоры</span>
+                            <span data-lang="cs">Podpěry</span>
+                        </td>
+                        <td>
+                            <span data-lang="en">9, T-shaped, ~8 m height</span>
+                            <span data-lang="de">9, T-Form, ~8 m Höhe</span>
+                            <span data-lang="ru">9 шт., Т-образные, ~8 м</span>
+                            <span data-lang="cs">9 ks, tvar T, ~8 m</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span data-lang="en">Sheave batteries</span>
+                            <span data-lang="de">Kladkenbatterien</span>
+                            <span data-lang="ru">Блоки роликов</span>
+                            <span data-lang="cs">Baterie kladek</span>
+                        </td>
+                        <td>
+                            <span data-lang="en">2 and 4 sheave, 250 mm, rubber-lined</span>
+                            <span data-lang="de">2- und 4-fach, 250 mm, gummiert</span>
+                            <span data-lang="ru">2- и 4-роликовые, 250 мм, обрезиненные</span>
+                            <span data-lang="cs">2 a 4 kladkové, 250 mm, pryžové</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span data-lang="en">Drive/return wheels</span>
+                            <span data-lang="de">Antriebs-/Umlenkscheibe</span>
+                            <span data-lang="ru">Шкивы</span>
+                            <span data-lang="cs">Lanové kotouče</span>
+                        </td>
+                        <td>2 500 mm / 2 500 mm</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span data-lang="en">Cable</span>
+                            <span data-lang="de">Seil</span>
+                            <span data-lang="ru">Канат</span>
+                            <span data-lang="cs">Lano</span>
+                        </td>
+                        <td>Warrington 18 mm, 6x19, 1570 MPa</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span data-lang="en">Surface treatment</span>
+                            <span data-lang="de">Oberfläche</span>
+                            <span data-lang="ru">Покрытие</span>
+                            <span data-lang="cs">Povrchová úprava</span>
+                        </td>
+                        <td>
+                            <span data-lang="en">Hot-dip galvanized</span>
+                            <span data-lang="de">Feuerverzinkt</span>
+                            <span data-lang="ru">Горячее цинкование</span>
+                            <span data-lang="cs">Žárové zinkování</span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="specs-col">
+                <h3>
+                    <span data-lang="en">Drive & Electrical</span>
+                    <span data-lang="de">Antrieb & Elektrik</span>
+                    <span data-lang="ru">Привод и электрика</span>
+                    <span data-lang="cs">Pohon a elektro</span>
+                </h3>
+                <table class="specs-table">
+                    <tr>
+                        <td>
+                            <span data-lang="en">Motor</span>
+                            <span data-lang="de">Motor</span>
+                            <span data-lang="ru">Двигатель</span>
+                            <span data-lang="cs">Motor</span>
+                        </td>
+                        <td>Siemens 55 kW, async</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span data-lang="en">Gearbox</span>
+                            <span data-lang="de">Getriebe</span>
+                            <span data-lang="ru">Редуктор</span>
+                            <span data-lang="cs">Převodovka</span>
+                        </td>
+                        <td>SEW-Eurodrive MC3PV09, i=61</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span data-lang="en">Start-up</span>
+                            <span data-lang="de">Anlauf</span>
+                            <span data-lang="ru">Запуск</span>
+                            <span data-lang="cs">Rozjezd</span>
+                        </td>
+                        <td>
+                            <span data-lang="en">Frequency converter (soft start)</span>
+                            <span data-lang="de">Frequenzumrichter (Sanftanlauf)</span>
+                            <span data-lang="ru">Частотный преобразователь (плавный)</span>
+                            <span data-lang="cs">Frekvenční měnič (plynulý rozjezd)</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span data-lang="en">Reverse brake</span>
+                            <span data-lang="de">Rücklaufbremse</span>
+                            <span data-lang="ru">Обратный тормоз</span>
+                            <span data-lang="cs">Brzda zpětného chodu</span>
+                        </td>
+                        <td>
+                            <span data-lang="en">Integrated in gearbox</span>
+                            <span data-lang="de">Im Getriebe integriert</span>
+                            <span data-lang="ru">Встроен в редуктор</span>
+                            <span data-lang="cs">Integrovaná v převodovce</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span data-lang="en">Tensioning</span>
+                            <span data-lang="de">Seilspannung</span>
+                            <span data-lang="ru">Натяжение</span>
+                            <span data-lang="cs">Napínání</span>
+                        </td>
+                        <td>
+                            <span data-lang="en">Hydraulic, 2 x 37 kN, stroke 1.8 m</span>
+                            <span data-lang="de">Hydraulisch, 2 x 37 kN, Hub 1,8 m</span>
+                            <span data-lang="ru">Гидравлическое, 2 x 37 кН, ход 1,8 м</span>
+                            <span data-lang="cs">Hydraulické, 2 x 37 kN, zdvih 1,8 m</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span data-lang="en">Power supply</span>
+                            <span data-lang="de">Stromversorgung</span>
+                            <span data-lang="ru">Электропитание</span>
+                            <span data-lang="cs">Napájení</span>
+                        </td>
+                        <td>3/PE/N/AC, 50 Hz, 400/230 V</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span data-lang="en">Annual consumption</span>
+                            <span data-lang="de">Jahresverbrauch</span>
+                            <span data-lang="ru">Годовое потребление</span>
+                            <span data-lang="cs">Roční spotřeba</span>
+                        </td>
+                        <td>~25 MWh</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span data-lang="en">Drive station</span>
+                            <span data-lang="de">Antriebsstation</span>
+                            <span data-lang="ru">Приводная станция</span>
+                            <span data-lang="cs">Poháněcí stanice</span>
+                        </td>
+                        <td>
+                            <span data-lang="en">Bottom</span>
+                            <span data-lang="de">Unten</span>
+                            <span data-lang="ru">Нижняя</span>
+                            <span data-lang="cs">Dole</span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Operation parameters -->
+        <h2>
+            <span data-lang="en">Operation Parameters (Original Installation)</span>
+            <span data-lang="de">Betriebsparameter (Originalinstallation)</span>
+            <span data-lang="ru">Эксплуатационные параметры (оригинальная установка)</span>
+            <span data-lang="cs">Provozní parametry (původní instalace)</span>
+        </h2>
+        <table class="specs-table">
+            <tr>
+                <td>
+                    <span data-lang="en">Slope / horizontal length</span>
+                    <span data-lang="de">Schräge / horizontale Länge</span>
+                    <span data-lang="ru">Длина по склону / горизонтали</span>
+                    <span data-lang="cs">Délka šikmá / vodorovná</span>
+                </td>
+                <td>614 m / 604 m</td>
+            </tr>
+            <tr>
+                <td>
+                    <span data-lang="en">Height difference</span>
+                    <span data-lang="de">Höhenunterschied</span>
+                    <span data-lang="ru">Перепад высот</span>
+                    <span data-lang="cs">Převýšení</span>
+                </td>
+                <td>111 m</td>
+            </tr>
+            <tr>
+                <td>
+                    <span data-lang="en">Speed</span>
+                    <span data-lang="de">Geschwindigkeit</span>
+                    <span data-lang="ru">Скорость</span>
+                    <span data-lang="cs">Dopravní rychlost</span>
+                </td>
+                <td>3.2 m/s</td>
+            </tr>
+            <tr>
+                <td>
+                    <span data-lang="en">Capacity</span>
+                    <span data-lang="de">Förderleistung</span>
+                    <span data-lang="ru">Пропускная способность</span>
+                    <span data-lang="cs">Přepravní kapacita</span>
+                </td>
+                <td>
+                    <span data-lang="en">1 150 pers/h</span>
+                    <span data-lang="de">1 150 Pers/h</span>
+                    <span data-lang="ru">1 150 чел/ч</span>
+                    <span data-lang="cs">1 150 os/h</span>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <span data-lang="en">Hanger interval</span>
+                    <span data-lang="de">Bügelabstand</span>
+                    <span data-lang="ru">Интервал между бугелями</span>
+                    <span data-lang="cs">Interval mezi unášeči</span>
+                </td>
+                <td>20 m / 6.3 s</td>
+            </tr>
+            <tr>
+                <td>
+                    <span data-lang="en">Operation period</span>
+                    <span data-lang="de">Betriebszeitraum</span>
+                    <span data-lang="ru">Период эксплуатации</span>
+                    <span data-lang="cs">Období provozu</span>
+                </td>
+                <td>2007 – 2018, Karlov</td>
+            </tr>
+        </table>
+
+        <!-- What's included -->
+        <h2>
+            <span data-lang="en">Included in Sale</span>
+            <span data-lang="de">Im Verkauf enthalten</span>
+            <span data-lang="ru">Включено в продажу</span>
+            <span data-lang="cs">Součástí prodeje</span>
+        </h2>
+        <ul class="included-list">
+            <li data-lang="en">Drive station (column, frame, drive unit)</li>
+            <li data-lang="en">Return/tensioning station with hydraulic system</li>
+            <li data-lang="en">9 T-shaped support pillars with sheave batteries</li>
+            <li data-lang="en">62 Doppelmayr two-seat T-bar hangers</li>
+            <li data-lang="en">18 mm steel cable (Warrington)</li>
+            <li data-lang="en">Safety gate</li>
+            <li data-lang="en">Electrical installation & safety systems</li>
+            <li data-lang="en">Complete project documentation (JOSTA, 2021)</li>
+            <li data-lang="de">Antriebsstation (Säule, Rahmen, Antrieb)</li>
+            <li data-lang="de">Umkehr-/Spannstation mit Hydraulik</li>
+            <li data-lang="de">9 T-Stützen mit Kladkenbatterien</li>
+            <li data-lang="de">62 Doppelmayr-Doppelbügel</li>
+            <li data-lang="de">18 mm Stahlseil (Warrington)</li>
+            <li data-lang="de">Sicherheitsschranke</li>
+            <li data-lang="de">Elektroinstallation & Sicherheitstechnik</li>
+            <li data-lang="de">Vollständige Projektdokumentation (JOSTA, 2021)</li>
+            <li data-lang="ru">Приводная станция (колонна, рама, привод)</li>
+            <li data-lang="ru">Обводная/натяжная станция с гидравликой</li>
+            <li data-lang="ru">9 Т-образных опор с роликовыми батареями</li>
+            <li data-lang="ru">62 двухместных бугеля Doppelmayr</li>
+            <li data-lang="ru">Стальной канат 18 мм (Warrington)</li>
+            <li data-lang="ru">Предохранительные ворота</li>
+            <li data-lang="ru">Электроустановка и системы безопасности</li>
+            <li data-lang="ru">Полная проектная документация (JOSTA, 2021)</li>
+            <li data-lang="cs">Poháněcí stanice (sloup, rám, pohonná jednotka)</li>
+            <li data-lang="cs">Vratná/napínací stanice s hydraulikou</li>
+            <li data-lang="cs">9 podpěr tvaru T s bateriemi kladek</li>
+            <li data-lang="cs">62 dvoumístných unášečů Doppelmayr</li>
+            <li data-lang="cs">Ocelové lano 18 mm (Warrington)</li>
+            <li data-lang="cs">Bezpečnostní branka</li>
+            <li data-lang="cs">Elektroinstalace a zabezpečení</li>
+            <li data-lang="cs">Kompletní projektová dokumentace (JOSTA, 2021)</li>
+        </ul>
+
+        <!-- Gallery -->
+        <h2>
+            <span data-lang="en">Photos</span>
+            <span data-lang="de">Fotos</span>
+            <span data-lang="ru">Фото</span>
+            <span data-lang="cs">Fotografie</span>
+        </h2>
+        <div class="gallery-section">
+            <div class="gallery-label">
+                <span data-lang="en">In operation (Karlov, 2007–2018)</span>
+                <span data-lang="de">Im Betrieb (Karlov, 2007–2018)</span>
+                <span data-lang="ru">В эксплуатации (Карлов, 2007–2018)</span>
+                <span data-lang="cs">V provozu (Karlov, 2007–2018)</span>
+            </div>
+            <div class="gallery-grid operation-grid">
+                <img src="photos/op1.jpg" alt="Bottom station with skiers" onclick="openLightbox(0)">
+                <img src="photos/op2.jpg" alt="Lift track with skiers" onclick="openLightbox(1)">
+                <img src="photos/op3.jpg" alt="Track overview" onclick="openLightbox(2)">
+                <img src="photos/op4.jpg" alt="Mid-slope view" onclick="openLightbox(3)">
+                <img src="photos/op5.jpg" alt="Return station" onclick="openLightbox(4)">
+            </div>
+            <div class="gallery-label">
+                <span data-lang="en">Current condition — disassembled components</span>
+                <span data-lang="de">Aktueller Zustand — demontierte Komponenten</span>
+                <span data-lang="ru">Текущее состояние — демонтированные компоненты</span>
+                <span data-lang="cs">Aktuální stav — demontované součásti</span>
+            </div>
+            <div class="gallery-grid components-grid">
+                <img src="photos/12.jpg" alt="All components overview" onclick="openLightbox(5)">
+                <img src="photos/02.jpg" alt="Pillars on gravel" onclick="openLightbox(6)">
+                <img src="photos/03.jpg" alt="Pillars stored" onclick="openLightbox(7)">
+                <img src="photos/04.jpg" alt="Components aerial view" onclick="openLightbox(8)">
+                <img src="photos/05.jpg" alt="Drive wheel" onclick="openLightbox(9)">
+                <img src="photos/06.jpg" alt="Drive unit on ground" onclick="openLightbox(10)">
+                <img src="photos/07.jpg" alt="Loading onto truck" onclick="openLightbox(11)">
+                <img src="photos/13.jpg" alt="Structural frames" onclick="openLightbox(12)">
+                <img src="photos/08.jpg" alt="T-bar hanger close-up" onclick="openLightbox(13)">
+                <img src="photos/14.jpg" alt="Cable on spool" onclick="openLightbox(14)">
+                <img src="photos/09.jpg" alt="Siemens motor plate" onclick="openLightbox(15)">
+                <img src="photos/10.jpg" alt="Markid manufacturer plate" onclick="openLightbox(16)">
+                <img src="photos/11.jpg" alt="SEW-Eurodrive gearbox plate" onclick="openLightbox(17)">
+                <img src="photos/01.jpg" alt="Technical spec sheet" onclick="openLightbox(18)">
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="contact-bar">
+        <div class="contact-item">
+            <span class="label">Email</span>
+            <a href="mailto:daniel.stastny@gmail.com">daniel.stastny@gmail.com</a>
+        </div>
+        <span class="sep">|</span>
+        <div class="contact-item">
+            <span class="label">
+                <span data-lang="en">Phone</span>
+                <span data-lang="de">Telefon</span>
+                <span data-lang="ru">Тел.</span>
+                <span data-lang="cs">Tel.</span>
+            </span>
+            <a href="tel:+420728120500">+420 728 120 500</a>
+        </div>
+        <span class="sep">|</span>
+        <div class="contact-item">
+            <span class="label">
+                <span data-lang="en">Location</span>
+                <span data-lang="de">Standort</span>
+                <span data-lang="ru">Расположение</span>
+                <span data-lang="cs">Umístění</span>
+            </span>
+            <span style="color:rgba(255,255,255,0.75);font-size:0.9rem;">
+                <span data-lang="en">Czech Republic</span>
+                <span data-lang="de">Tschechien</span>
+                <span data-lang="ru">Чехия</span>
+                <span data-lang="cs">Česká republika</span>
+            </span>
+        </div>
+        <span class="ref">Ref. 2.1-0477</span>
+    </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+    <button class="lightbox-nav lightbox-prev" onclick="nav(event,-1)">&#8249;</button>
+    <img id="lb-img" src="" alt="">
+    <button class="lightbox-nav lightbox-next" onclick="nav(event,1)">&#8250;</button>
+    <div class="lightbox-counter" id="lb-counter"></div>
+</div>
+
+<script>
+function setLang(lang) {
+    localStorage.setItem('tbar-lang', lang);
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector('.lang-btn[onclick="setLang(\'' + lang + '\')"]').classList.add('active');
+    document.querySelectorAll('[data-lang]').forEach(el => {
+        const t = el.tagName.toLowerCase();
+        if (t === 'li') el.style.display = el.dataset.lang === lang ? 'list-item' : 'none';
+        else if (t === 'td') el.style.display = el.dataset.lang === lang ? 'table-cell' : 'none';
+        else if (t === 'span') el.style.display = el.dataset.lang === lang ? 'inline' : 'none';
+        else el.style.display = el.dataset.lang === lang ? 'block' : 'none';
+    });
+    document.querySelectorAll('small[data-lang]').forEach(el => {
+        el.style.display = el.dataset.lang === lang ? 'inline' : 'none';
+    });
+    document.documentElement.lang = lang;
+}
+
+function goToDocs() {
+    window.location.href = 'dokumentace.html';
+}
+
+(function() {
+    var saved = localStorage.getItem('tbar-lang');
+    if (saved && saved !== 'en') setLang(saved);
+})();
+
+const photos = [
+    'photos/op1.jpg','photos/op2.jpg','photos/op3.jpg','photos/op4.jpg','photos/op5.jpg',
+    'photos/12.jpg','photos/02.jpg','photos/03.jpg','photos/04.jpg','photos/05.jpg',
+    'photos/06.jpg','photos/07.jpg','photos/13.jpg','photos/08.jpg','photos/14.jpg',
+    'photos/09.jpg','photos/10.jpg','photos/11.jpg','photos/01.jpg'
+];
+let ci = 0;
+
+function openLightbox(i) {
+    ci = i;
+    update();
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox(e) {
+    if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+}
+
+function nav(e, d) {
+    e.stopPropagation();
+    ci = (ci + d + photos.length) % photos.length;
+    update();
+}
+
+function update() {
+    document.getElementById('lb-img').src = photos[ci];
+    document.getElementById('lb-counter').textContent = (ci + 1) + ' / ' + photos.length;
+}
+
+document.addEventListener('keydown', e => {
+    const lb = document.getElementById('lightbox');
+    if (!lb.classList.contains('active')) return;
+    if (e.key === 'Escape') { lb.classList.remove('active'); document.body.style.overflow = ''; }
+    if (e.key === 'ArrowLeft') { ci = (ci - 1 + photos.length) % photos.length; update(); }
+    if (e.key === 'ArrowRight') { ci = (ci + 1) % photos.length; update(); }
+});
+</script>
+
+</body>
+</html>

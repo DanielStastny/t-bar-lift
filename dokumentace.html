@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T-Bar Lift TCS-2 — Project Documentation</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #222;
+            background: #e8e8e8;
+            line-height: 1.6;
+        }
+
+        .page {
+            max-width: 960px;
+            margin: 1.5rem auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 24px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* Language bar */
+        .lang-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 1.5rem;
+            background: #1a2332;
+        }
+
+        .back-link {
+            color: #4ecdc4;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .back-link:hover { text-decoration: underline; }
+
+        .lang-btns { display: flex; }
+
+        .lang-btn {
+            padding: 0.25rem 0.8rem;
+            border: none;
+            background: transparent;
+            color: rgba(255,255,255,0.45);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .lang-btn.active { background: rgba(255,255,255,0.15); color: white; }
+        .lang-btn:hover:not(.active) { color: rgba(255,255,255,0.8); }
+
+        [data-lang] { display: none; }
+        [data-lang="en"] { display: initial; }
+        span[data-lang] { display: none; }
+        span[data-lang="en"] { display: inline; }
+        div[data-lang], p[data-lang], h3[data-lang] { display: none; }
+        div[data-lang="en"], p[data-lang="en"], h3[data-lang="en"] { display: block; }
+
+        /* Header */
+        .doc-header {
+            padding: 1.5rem 2rem 1.2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .doc-header h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1a2332;
+            margin-bottom: 0.2rem;
+        }
+
+        .doc-header .meta {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        /* Body */
+        .doc-body {
+            padding: 1.5rem 2rem;
+        }
+
+        .intro {
+            color: #555;
+            font-size: 0.92rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* Drawing sections */
+        .drawing {
+            margin-bottom: 2rem;
+            border: 1px solid #e8e8e8;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .drawing-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.7rem 1rem;
+            background: #f6f8fa;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .drawing-header h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #1a2332;
+        }
+
+        .drawing-ref {
+            font-size: 0.75rem;
+            color: #aaa;
+            font-family: monospace;
+        }
+
+        .drawing-desc {
+            padding: 0.6rem 1rem;
+            font-size: 0.85rem;
+            color: #666;
+            background: #fafbfc;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .drawing-img {
+            background: #fff;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .drawing-img img {
+            width: 100%;
+            display: block;
+        }
+
+        /* Doc list */
+        .doc-list-section {
+            margin-top: 1rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eee;
+        }
+
+        .doc-list-section h2 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #1a2332;
+            margin-bottom: 0.8rem;
+        }
+
+        .doc-list {
+            list-style: none;
+            font-size: 0.85rem;
+        }
+
+        .doc-list li {
+            padding: 0.35rem 0;
+            color: #555;
+            display: flex;
+            gap: 0.6rem;
+        }
+
+        .doc-list .code {
+            font-family: monospace;
+            color: #999;
+            min-width: 140px;
+            font-size: 0.8rem;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.93);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.active { display: flex; }
+
+        .lightbox img {
+            max-width: 95%;
+            max-height: 95vh;
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 1rem; right: 1.5rem;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            opacity: 0.6;
+        }
+
+        .lightbox-close:hover { opacity: 1; }
+
+        /* Footer */
+        .doc-footer {
+            padding: 1rem 2rem;
+            background: #1a2332;
+            text-align: center;
+        }
+
+        .doc-footer a {
+            color: #4ecdc4;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .doc-footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 700px) {
+            .page { margin: 0; border-radius: 0; }
+            .doc-header, .doc-body { padding: 1rem 1.2rem; }
+            .doc-list .code { min-width: 100px; font-size: 0.72rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+    <div class="lang-bar">
+        <a href="index.html" class="back-link">
+            <span data-lang="en">&larr; Back to ad</span>
+            <span data-lang="de">&larr; Zurück zur Anzeige</span>
+            <span data-lang="ru">&larr; Назад к объявлению</span>
+            <span data-lang="cs">&larr; Zpět na inzerát</span>
+        </a>
+        <div class="lang-btns">
+            <button class="lang-btn active" onclick="setLang('en')">EN</button>
+            <button class="lang-btn" onclick="setLang('de')">DE</button>
+            <button class="lang-btn" onclick="setLang('ru')">RU</button>
+            <button class="lang-btn" onclick="setLang('cs')">CZ</button>
+        </div>
+    </div>
+
+    <div class="doc-header">
+        <h1>
+            <span data-lang="en">Project Documentation — T-Bar Lift TCS-2</span>
+            <span data-lang="de">Projektdokumentation — Schlepplift TCS-2</span>
+            <span data-lang="ru">Проектная документация — Бугельный подъёмник TCS-2</span>
+            <span data-lang="cs">Projektová dokumentace — Lyžařský vlek TCS-2</span>
+        </h1>
+        <div class="meta">
+            <span data-lang="en">Building permit documentation (DUR+DSP) | JOSTA s.r.o. | August 2021</span>
+            <span data-lang="de">Baugenehmigungsdokumentation (DUR+DSP) | JOSTA s.r.o. | August 2021</span>
+            <span data-lang="ru">Документация для разрешения на строительство (DUR+DSP) | JOSTA s.r.o. | август 2021</span>
+            <span data-lang="cs">Dokumentace pro společné povolení stavby (DUR+DSP) | JOSTA s.r.o. | srpen 2021</span>
+        </div>
+    </div>
+
+    <div class="doc-body">
+        <div class="intro">
+            <span data-lang="en">Complete installation project was prepared for relocation of the T-bar lift TCS-2 from Karlov to a new site. The project includes civil engineering (foundations, grounding, cable routing), mechanical/technological design (stations, supports, rope calculations), and electrical installation. Below are key excerpts from the documentation. The full project package (27 documents) is included in the sale.</span>
+            <span data-lang="de">Ein vollständiges Installationsprojekt wurde für die Umsetzung des Schlepplifts TCS-2 von Karlov an einen neuen Standort erstellt. Das Projekt umfasst Bauingenieurwesen (Fundamente, Erdung, Kabelverlegung), maschinentechnische Konstruktion (Stationen, Stützen, Seilberechnungen) und Elektroinstallation. Nachfolgend die wichtigsten Auszüge aus der Dokumentation. Das vollständige Projektpaket (27 Dokumente) ist im Verkauf enthalten.</span>
+            <span data-lang="ru">Полный проект установки был подготовлен для переноса бугельного подъёмника TCS-2 из Карлова на новую площадку. Проект включает строительную часть (фундаменты, заземление, прокладка кабелей), машиностроительную часть (станции, опоры, расчёт каната) и электроустановку. Ниже приведены ключевые выдержки из документации. Полный пакет проекта (27 документов) включён в продажу.</span>
+            <span data-lang="cs">Kompletní projekt instalace byl zpracován pro přenesení lyžařského vleku TCS-2 z Karlova na novou lokalitu. Projekt obsahuje stavební část (základy, uzemnění, kabelové rozvody), strojní/technologickou část (stanice, podpěry, výpočet lana) a elektroinstalaci. Níže jsou uvedeny klíčové výňatky z dokumentace. Kompletní projektový balíček (27 dokumentů) je součástí prodeje.</span>
+        </div>
+
+        <!-- Site Plans -->
+        <div class="drawing">
+            <div class="drawing-header">
+                <h3>
+                    <span data-lang="en">Coordination Site Plan</span>
+                    <span data-lang="de">Koordinationslageplan</span>
+                    <span data-lang="ru">Координационный план участка</span>
+                    <span data-lang="cs">Koordinační situace</span>
+                </h3>
+                <span class="drawing-ref">C3 — 1:1 000</span>
+            </div>
+            <p class="drawing-desc">
+                <span data-lang="en">Detailed site plan with contour lines, vegetation, ski run, both service buildings and the full lift route with all support positions.</span>
+                <span data-lang="de">Detaillierter Lageplan mit Höhenlinien, Vegetation, Skipiste, beiden Betriebsgebäuden und der gesamten Lifttrasse mit allen Stützenpositionen.</span>
+                <span data-lang="ru">Детальный план участка с горизонталями, растительностью, горнолыжной трассой, обоими служебными зданиями и полной трассой подъёмника.</span>
+                <span data-lang="cs">Podrobná situace s vrstevnicemi, vegetací, sjezdovou tratí, oběma obslužnými objekty a kompletní trasou vleku se všemi podpěrami.</span>
+            </p>
+            <div class="drawing-img" onclick="openLB('docs/site_plan.jpg')">
+                <img src="docs/site_plan.jpg" alt="Coordination site plan 1:1000">
+            </div>
+        </div>
+
+        <div class="drawing">
+            <div class="drawing-header">
+                <h3>
+                    <span data-lang="en">Cadastral Plan</span>
+                    <span data-lang="de">Katasterplan</span>
+                    <span data-lang="ru">Кадастровый план</span>
+                    <span data-lang="cs">Katastrální situace</span>
+                </h3>
+                <span class="drawing-ref">C2 — 1:1 000</span>
+            </div>
+            <p class="drawing-desc">
+                <span data-lang="en">Land parcels with lift axis, support positions (PS, P1–P5, VS), inter-support distances, protective zone and cable routing. Total horizontal length 433.51 m.</span>
+                <span data-lang="de">Grundstücke mit Liftachse, Stützenpositionen (PS, P1–P5, VS), Stützenabstände, Schutzzone und Kabelführung. Gesamte Horizontallänge 433,51 m.</span>
+                <span data-lang="ru">Земельные участки с осью подъёмника, позициями опор (PS, P1–P5, VS), расстояниями между ними, охранной зоной и кабельными трассами. Общая длина 433,51 м.</span>
+                <span data-lang="cs">Parcely s osou vleku, pozicemi podpěr (PS, P1–P5, VS), vzdálenostmi mezi nimi, ochranným pásmem a trasou kabelů. Celková vodorovná délka 433,51 m.</span>
+            </p>
+            <div class="drawing-img" onclick="openLB('docs/cadastral.jpg')">
+                <img src="docs/cadastral.jpg" alt="Cadastral plan">
+            </div>
+        </div>
+
+        <!-- Longitudinal Profile -->
+        <div class="drawing">
+            <div class="drawing-header">
+                <h3>
+                    <span data-lang="en">Longitudinal Profile</span>
+                    <span data-lang="de">Längsprofil</span>
+                    <span data-lang="ru">Продольный профиль</span>
+                    <span data-lang="cs">Podélný profil</span>
+                </h3>
+                <span class="drawing-ref">D1.1-3</span>
+            </div>
+            <p class="drawing-desc">
+                <span data-lang="en">Side elevation of the entire lift route from drive station (PS) to return station (VS), showing terrain profile, support positions and elevation at each point. Height difference 87.81 m.</span>
+                <span data-lang="de">Seitenansicht der gesamten Lifttrasse von der Antriebsstation (PS) bis zur Umkehrstation (VS), mit Geländeprofil, Stützenpositionen und Höhe an jedem Punkt. Höhenunterschied 87,81 m.</span>
+                <span data-lang="ru">Боковая проекция всей трассы от приводной станции (PS) до обводной (VS), с профилем рельефа, позициями опор и отметками высот. Перепад 87,81 м.</span>
+                <span data-lang="cs">Boční pohled na celou trasu vleku od poháněcí stanice (PS) po vratnou stanici (VS), terénní profil, pozice podpěr a výšky v každém bodě. Převýšení 87,81 m.</span>
+            </p>
+            <div class="drawing-img" onclick="openLB('docs/profile.jpg')">
+                <img src="docs/profile.jpg" alt="Longitudinal profile">
+            </div>
+        </div>
+
+        <!-- Mechanical drawings -->
+        <div class="drawing">
+            <div class="drawing-header">
+                <h3>
+                    <span data-lang="en">Drive Station & Boarding Platform</span>
+                    <span data-lang="de">Antriebsstation & Einstiegsbereich</span>
+                    <span data-lang="ru">Приводная станция и посадочная площадка</span>
+                    <span data-lang="cs">Poháněcí stanice a nástupiště</span>
+                </h3>
+                <span class="drawing-ref">D2.1-2</span>
+            </div>
+            <p class="drawing-desc">
+                <span data-lang="en">Layout of the bottom station: drive wheel (2.5 m), boarding area, fencing, platform geometry. Side view and plan view.</span>
+                <span data-lang="de">Aufbau der Talstation: Antriebsscheibe (2,5 m), Einstiegsbereich, Umzäunung, Plattformgeometrie. Seiten- und Draufsicht.</span>
+                <span data-lang="ru">Компоновка нижней станции: приводной шкив (2,5 м), зона посадки, ограждение, геометрия платформы. Вид сбоку и план.</span>
+                <span data-lang="cs">Uspořádání dolní stanice: poháněcí kotouč (2,5 m), nástupní prostor, ohrazení, geometrie nástupiště. Boční pohled a půdorys.</span>
+            </p>
+            <div class="drawing-img" onclick="openLB('docs/drive_station.jpg')">
+                <img src="docs/drive_station.jpg" alt="Drive station drawing">
+            </div>
+        </div>
+
+        <div class="drawing">
+            <div class="drawing-header">
+                <h3>
+                    <span data-lang="en">Support Tower Details</span>
+                    <span data-lang="de">Stützendetails</span>
+                    <span data-lang="ru">Детали опорных стоек</span>
+                    <span data-lang="cs">Detail podpěry</span>
+                </h3>
+                <span class="drawing-ref">D2.1-3</span>
+            </div>
+            <p class="drawing-desc">
+                <span data-lang="en">T-shaped support towers, height 8.01 m + 0.6 m embedded. Sheave assembly with 2 and 4 roller batteries (250 mm). Track gauge 2 500 mm. Front and side views for P1–P4 and P5.</span>
+                <span data-lang="de">T-förmige Stützen, Höhe 8,01 m + 0,6 m eingebettet. Kladkenanordnung mit 2- und 4-fach-Batterien (250 mm). Spurbreite 2 500 mm. Vorder- und Seitenansicht für P1–P4 und P5.</span>
+                <span data-lang="ru">Т-образные опоры высотой 8,01 м + 0,6 м в фундаменте. Роликовые батареи 2- и 4-роликовые (250 мм). Колея 2 500 мм. Вид спереди и сбоку для P1–P4 и P5.</span>
+                <span data-lang="cs">Podpěry tvaru T, výška 8,01 m + 0,6 m zapuštěno. Baterie kladek 2 a 4 kladkové (250 mm). Rozchod trati 2 500 mm. Čelní a boční pohled pro P1–P4 a P5.</span>
+            </p>
+            <div class="drawing-img" onclick="openLB('docs/support_tower.jpg')">
+                <img src="docs/support_tower.jpg" alt="Support tower drawing">
+            </div>
+        </div>
+
+        <div class="drawing">
+            <div class="drawing-header">
+                <h3>
+                    <span data-lang="en">Return Station & Exit Platform</span>
+                    <span data-lang="de">Umkehrstation & Ausstiegsbereich</span>
+                    <span data-lang="ru">Обводная станция и площадка высадки</span>
+                    <span data-lang="cs">Vratná stanice a výstupiště</span>
+                </h3>
+                <span class="drawing-ref">D2.1-4</span>
+            </div>
+            <p class="drawing-desc">
+                <span data-lang="en">Top station layout: return wheel (2.5 m), hydraulic tensioning (stroke 1.8 m), safety gate, exit ramp, operator building. Side view and plan view.</span>
+                <span data-lang="de">Bergstation: Umlenkscheibe (2,5 m), hydraulische Seilspannung (Hub 1,8 m), Sicherheitsschranke, Ausstiegsrampe, Betriebsgebäude. Seiten- und Draufsicht.</span>
+                <span data-lang="ru">Верхняя станция: обводной шкив (2,5 м), гидравлическое натяжение (ход 1,8 м), предохранительные ворота, выходная рампа, операторское здание. Вид сбоку и план.</span>
+                <span data-lang="cs">Horní stanice: vratný kotouč (2,5 m), hydraulické napínání (zdvih 1,8 m), bezpečnostní branka, výstupní rampa, obslužný objekt. Boční pohled a půdorys.</span>
+            </p>
+            <div class="drawing-img" onclick="openLB('docs/return_station.jpg')">
+                <img src="docs/return_station.jpg" alt="Return station drawing">
+            </div>
+        </div>
+
+        <!-- Rope calculation -->
+        <div class="drawing">
+            <div class="drawing-header">
+                <h3>
+                    <span data-lang="en">Rope Static Calculation Profile</span>
+                    <span data-lang="de">Seilstatik-Berechnungsprofil</span>
+                    <span data-lang="ru">Профиль статического расчёта каната</span>
+                    <span data-lang="cs">Statický výpočet dopravního lana — průběžný profil</span>
+                </h3>
+                <span class="drawing-ref">21LV01-SV2-1</span>
+            </div>
+            <p class="drawing-desc">
+                <span data-lang="en">Engineering calculation of rope sag and forces at each support point. Transport speed 3.0 m/s, capacity 1 200 pers/h. Prepared by Ing. Čestmír Dona.</span>
+                <span data-lang="de">Ingenieurtechnische Berechnung des Sieldurchhangs und der Kräfte an jedem Stützpunkt. Transportgeschwindigkeit 3,0 m/s, Kapazität 1 200 Pers/h. Erstellt von Ing. Čestmír Dona.</span>
+                <span data-lang="ru">Инженерный расчёт провеса каната и нагрузок в каждой точке опоры. Скорость 3,0 м/с, пропускная способность 1 200 чел/ч. Автор: Ing. Čestmír Dona.</span>
+                <span data-lang="cs">Výpočet průvěsu a sil v laně v každém kontrolním bodě. Dopravní rychlost 3,0 m/s, kapacita 1 200 os/h. Zpracoval Ing. Čestmír Dona.</span>
+            </p>
+            <div class="drawing-img" onclick="openLB('docs/rope_calc.jpg')">
+                <img src="docs/rope_calc.jpg" alt="Rope calculation profile">
+            </div>
+        </div>
+
+        <!-- Electrical -->
+        <div class="drawing">
+            <div class="drawing-header">
+                <h3>
+                    <span data-lang="en">Electrical Wiring — Drive Station</span>
+                    <span data-lang="de">Elektroschaltplan — Antriebsstation</span>
+                    <span data-lang="ru">Электрическая схема — приводная станция</span>
+                    <span data-lang="cs">Elektroinstalace — rozváděč dolní stanice</span>
+                </h3>
+                <span class="drawing-ref">D2.1-8b</span>
+            </div>
+            <p class="drawing-desc">
+                <span data-lang="en">Power circuit: 250 A main breaker, frequency converter (VECTOR), Siemens 55 kW motor, Siemens LOGO PLC controllers, 24 V DC control circuit. Control panel with START / SPEED UP / SLOW DOWN buttons.</span>
+                <span data-lang="de">Leistungskreis: 250 A Hauptschalter, Frequenzumrichter (VECTOR), Siemens 55 kW Motor, Siemens LOGO SPS, 24 V DC Steuerkreis. Bedienpanel mit START / SCHNELLER / LANGSAMER.</span>
+                <span data-lang="ru">Силовая цепь: главный выключатель 250 А, частотный преобразователь (VECTOR), двигатель Siemens 55 кВт, контроллеры Siemens LOGO, цепь управления 24 В DC. Пульт: ПУСК / БЫСТРЕЕ / МЕДЛЕННЕЕ.</span>
+                <span data-lang="cs">Silový obvod: hlavní jistič 250 A, frekvenční měnič (VECTOR), motor Siemens 55 kW, řídicí systém Siemens LOGO, ovládací obvod 24 V DC. Ovládací panel: ROZJET / PŘIDEJ / UBER.</span>
+            </p>
+            <div class="drawing-img" onclick="openLB('docs/electrical.jpg')">
+                <img src="docs/electrical.jpg" alt="Electrical wiring diagram">
+            </div>
+        </div>
+
+        <div class="drawing">
+            <div class="drawing-header">
+                <h3>
+                    <span data-lang="en">Safety Circuits — Route</span>
+                    <span data-lang="de">Sicherheitskreise — Strecke</span>
+                    <span data-lang="ru">Цепи безопасности — трасса</span>
+                    <span data-lang="cs">Zabezpečovací obvody — trasa</span>
+                </h3>
+                <span class="drawing-ref">D2.1-8c</span>
+            </div>
+            <p class="drawing-desc">
+                <span data-lang="en">Safety circuit schematic covering 13+ safety zones along the route: emergency STOP buttons, cable derailment sensors, safety gate, and LOGO expansion modules.</span>
+                <span data-lang="de">Sicherheitskreis-Schema mit 13+ Sicherheitszonen entlang der Strecke: NOT-AUS-Tasten, Seilentgleisungssensoren, Sicherheitsschranke und LOGO-Erweiterungsmodule.</span>
+                <span data-lang="ru">Схема цепей безопасности с 13+ зонами вдоль трассы: кнопки аварийной остановки, датчики схода каната, предохранительные ворота и модули расширения LOGO.</span>
+                <span data-lang="cs">Schéma zabezpečovacích obvodů s 13+ bezpečnostními zónami podél trati: tlačítka STOP, snímače vypadnutí lana, bezpečnostní branka a rozšiřující moduly LOGO.</span>
+            </p>
+            <div class="drawing-img" onclick="openLB('docs/safety_circuits.jpg')">
+                <img src="docs/safety_circuits.jpg" alt="Safety circuits diagram">
+            </div>
+        </div>
+
+        <!-- Full document list -->
+        <div class="doc-list-section">
+            <h2>
+                <span data-lang="en">Complete Documentation Index (27 documents)</span>
+                <span data-lang="de">Vollständiges Dokumentenverzeichnis (27 Dokumente)</span>
+                <span data-lang="ru">Полный перечень документации (27 документов)</span>
+                <span data-lang="cs">Kompletní seznam dokumentace (27 dokumentů)</span>
+            </h2>
+            <ul class="doc-list">
+                <li><span class="code">A</span>
+                    <span data-lang="en">Accompanying Report</span>
+                    <span data-lang="de">Begleitbericht</span>
+                    <span data-lang="ru">Сопроводительный отчёт</span>
+                    <span data-lang="cs">Průvodní zpráva</span>
+                </li>
+                <li><span class="code">B1</span>
+                    <span data-lang="en">Summary Technical Report</span>
+                    <span data-lang="de">Zusammenfassender Technischer Bericht</span>
+                    <span data-lang="ru">Сводный технический отчёт</span>
+                    <span data-lang="cs">Souhrnná technická zpráva</span>
+                </li>
+                <li><span class="code">B2</span>
+                    <span data-lang="en">Fire Safety Report</span>
+                    <span data-lang="de">Brandschutzbericht</span>
+                    <span data-lang="ru">Отчёт по пожарной безопасности</span>
+                    <span data-lang="cs">Požárně bezpečnostní řešení</span>
+                </li>
+                <li><span class="code">C1, C2, C3</span>
+                    <span data-lang="en">Site Plans (1:10 000, 1:1 000, coordination)</span>
+                    <span data-lang="de">Lagepläne (1:10 000, 1:1 000, Koordination)</span>
+                    <span data-lang="ru">Ситуационные планы (1:10 000, 1:1 000, координационный)</span>
+                    <span data-lang="cs">Situační výkresy (1:10 000, 1:1 000, koordinační)</span>
+                </li>
+                <li><span class="code">D1.1-1</span>
+                    <span data-lang="en">Construction Technical Report</span>
+                    <span data-lang="de">Bautechnischer Bericht</span>
+                    <span data-lang="ru">Строительный технический отчёт</span>
+                    <span data-lang="cs">Technická zpráva — stavební část</span>
+                </li>
+                <li><span class="code">D1.1-3 … D1.1-8</span>
+                    <span data-lang="en">Longitudinal profile, foundations (PS, supports, VS), grounding, cable burial</span>
+                    <span data-lang="de">Längsprofil, Fundamente (PS, Stützen, VS), Erdung, Kabelverlegung</span>
+                    <span data-lang="ru">Продольный профиль, фундаменты (ПС, опоры, ВС), заземление, укладка кабелей</span>
+                    <span data-lang="cs">Podélný profil, základy (PS, podpěry, VS), uzemnění, uložení sítí</span>
+                </li>
+                <li><span class="code">D2.1-1</span>
+                    <span data-lang="en">Mechanical Technical Report</span>
+                    <span data-lang="de">Maschinentechnischer Bericht</span>
+                    <span data-lang="ru">Технический отчёт — механическая часть</span>
+                    <span data-lang="cs">Technická zpráva — strojní část</span>
+                </li>
+                <li><span class="code">D2.1-2 … D2.1-7</span>
+                    <span data-lang="en">Drive station, supports, return station, anchoring details</span>
+                    <span data-lang="de">Antriebsstation, Stützen, Umkehrstation, Verankerungsdetails</span>
+                    <span data-lang="ru">Приводная станция, опоры, обводная станция, крепления</span>
+                    <span data-lang="cs">Poháněcí stanice, podpěry, vratná stanice, kotvení</span>
+                </li>
+                <li><span class="code">D2.1-8a,b,c</span>
+                    <span data-lang="en">Electrical installation — report, power circuits, safety circuits</span>
+                    <span data-lang="de">Elektroinstallation — Bericht, Leistungskreise, Sicherheitskreise</span>
+                    <span data-lang="ru">Электроустановка — отчёт, силовые цепи, цепи безопасности</span>
+                    <span data-lang="cs">Elektroinstalace — zpráva, silové obvody, zabezpečovací obvody</span>
+                </li>
+                <li><span class="code">21LV01-SV2</span>
+                    <span data-lang="en">Rope static calculation — profile drawing + 11-page report</span>
+                    <span data-lang="de">Seilstatik-Berechnung — Profilzeichnung + 11-seitiger Bericht</span>
+                    <span data-lang="ru">Статический расчёт каната — профиль + 11-страничный отчёт</span>
+                    <span data-lang="cs">Statický výpočet lana — profil + 11stránková zpráva</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="doc-footer">
+        <a href="index.html">
+            <span data-lang="en">&larr; Back to main ad</span>
+            <span data-lang="de">&larr; Zurück zur Anzeige</span>
+            <span data-lang="ru">&larr; Назад к объявлению</span>
+            <span data-lang="cs">&larr; Zpět na inzerát</span>
+        </a>
+    </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLB(event)">
+    <button class="lightbox-close" onclick="closeLB(event)">&times;</button>
+    <img id="lb-img" src="" alt="">
+</div>
+
+<script>
+function setLang(lang) {
+    localStorage.setItem('tbar-lang', lang);
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector('.lang-btn[onclick="setLang(\'' + lang + '\')"]').classList.add('active');
+    document.querySelectorAll('[data-lang]').forEach(el => {
+        const t = el.tagName.toLowerCase();
+        if (t === 'span') el.style.display = el.dataset.lang === lang ? 'inline' : 'none';
+        else el.style.display = el.dataset.lang === lang ? 'block' : 'none';
+    });
+    document.documentElement.lang = lang;
+}
+
+(function() {
+    var saved = localStorage.getItem('tbar-lang');
+    if (saved && saved !== 'en') setLang(saved);
+})();
+
+function openLB(src) {
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeLB(e) {
+    if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+}
+
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+        document.getElementById('lightbox').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+});
+</script>
+
+</body>
+</html>
